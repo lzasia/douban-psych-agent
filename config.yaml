@@ -1,0 +1,43 @@
+# Douban Psych-Agent Pipeline Configuration
+
+llm:
+  # Supported providers: "gemini" or "openai" (works with OpenAI / DeepSeek / OpenRouter / etc.)
+  provider: "openai"
+  # Fast model: used for Step 1 baseline estimation, Step 2 abduction batches, Step 3 blind prediction
+  # NOTE: deepseek-chat / deepseek-reasoner were retired on 2026-07-24.
+  # Current DeepSeek IDs: deepseek-flash (V4.1-Flash) / deepseek-v4-pro (V4-Pro).
+  fast_model: "deepseek-flash"
+  # Reasoning model: used for Step 2 periodic reflection, Step 4 judge/debugger, Step 5 probing & red-team audit
+  reasoning_model: "deepseek-flash"
+  # Used only when provider="openai" (e.g., https://api.openai.com/v1 or https://api.deepseek.com)
+  openai_base_url: "https://api.deepseek.com"
+  # Optional reasoning effort for reasoning-capable OpenAI-compatible models ("low", "medium", "high", or null to omit)
+  fast_reasoning_effort: "low"
+  reasoning_effort: "high"
+  # Optional Gemini thinking budget control (0 disables thinking on fast calls; null uses model default)
+  gemini_fast_thinking_budget: 0
+  temperature_inference: 0.2
+  temperature_probing: 0.35
+  max_retries: 4
+  timeout_sec: 120
+  # Content-addressed disk cache (prevents duplicate billing when resuming)
+  cache_dir: "output/cache"
+
+paths:
+  clean_dir: "data/clean"
+  prompts_dir: "prompts"
+  output_dir: "output"
+
+pipeline:
+  # Step 1: Items per batch when estimating public Douban baseline ratings
+  baseline_batch_size: 25
+  # Step 2: Time bucket granularity ("yearly" saves ~50% reflection tokens; "half_year" for finer evolution)
+  reflection_granularity: "yearly"
+  # Step 2: Events per batch for Event-level Multi-Hypothesis Abduction
+  abduction_batch_size: 25
+  # Step 3: Number of balanced historical episodic anchors (guarantees >=1 low-star and >=1 high-star anchor)
+  rag_top_k: 8
+  # Step 3: Default holdout limit (40 for low-cost pilot; set to null for full holdout)
+  backtest_limit: 40
+  # Step 5: Randomized repetitions for psychometric probing
+  probing_repeats: 3

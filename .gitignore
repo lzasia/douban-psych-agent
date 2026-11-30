@@ -1,0 +1,21 @@
+# Environment & Secrets (NEVER commit API keys!)
+.env
+.venv/
+venv/
+env/
+
+# Personal Douban Data & Generated Outputs (NEVER commit private logs!)
+*.xlsx
+*.xls
+*.csv
+data/raw/
+data/clean/
+output/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+Thumbs.db
